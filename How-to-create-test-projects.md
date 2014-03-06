@@ -6,15 +6,17 @@ Create a new test project under `test/`. The `project.json` should look similar 
 ``` JSON
 {
     "dependencies": {
-        "MyProduct": "", /* Project to test */
-        "System.Runtime": "",
         "Xunit.KRunner": "0.1-alpha-*",
         "xunit2": "0.1-alpha-*",
         "xunit2.assert": "0.1-alpha-*"
     },
     "configurations": {
         "k10": {},
-        "net45": {}
+        "net45": {
+            "dependencies": {
+                "System.Runtime": ""
+            }
+        }
     },
     "commands": {
         "test": "Xunit.KRunner"
