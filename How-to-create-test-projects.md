@@ -13,7 +13,11 @@ Create a new test project under `test/`. The `project.json` should look similar 
         "xunit.execution": "2.0.0-aspnet-*"
     },
     "configurations": {
-        "k10": {},
+        "k10": {
+            "dependencies": {
+                "System.Runtime": "4.0.20.0"
+            }
+        },
         "net45": {
             "dependencies": {
                 "System.Runtime": ""
