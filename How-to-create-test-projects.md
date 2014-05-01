@@ -61,8 +61,4 @@ CD test/MyProject.Tests
 k test
 ```
 
-By default, this will run the `net45` configuration. To change this, set `TARGET_FRAMEWORK`.
-``` Batchfile
-SET TARGET_FRAMEWORK=k10
-k test
-```
+By default, this will run the `net45` and `k10` configurations if present.
