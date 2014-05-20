@@ -5,32 +5,20 @@ Create a new test project under `test/`. The `project.json` should look similar 
 
 ``` JSON
 {
-    "dependencies": {
-        "Xunit.KRunner": "0.1-alpha-*",
-        "xunit.abstractions": "2.0.0-aspnet-*",
-        "xunit.assert": "2.0.0-aspnet-*",
-        "xunit.core": "2.0.0-aspnet-*",
-        "xunit.execution": "2.0.0-aspnet-*"
-    },
-    "configurations": {
-        "k10": {
-            "dependencies": {
-                "System.Runtime": "4.0.20.0"
-            }
-        },
-        "net45": {
-            "dependencies": {
-                "System.Runtime": ""
-            }
-        }
-    },
-    "commands": {
-        "test": "Xunit.KRunner"
-    }
+  "dependencies": {
+    "Xunit.KRunner": "0.1-alpha-*"
+  },
+  "configurations": {
+    "net45": {},
+    "k10": {}
+  },
+  "commands": {
+    "test": "Xunit.KRunner"
+  }
 }
 ```
 
-There are two things to note. First, we define the `test` command. This is the command that build runs during the test target. In our case, we use the xUnit.net Project K runner. Second, we reference both the xUnit.net libraries and the runner.
+There are two things to note. First, we reference the runner. Second, we define the `test` command. This is the command that build runs during the test target. In our case, we use the xUnit.net Project K runner.
 
 ### The `global.json` file
 Since the projects we're testing are under `src/` and not `test/`, we need to add a `global.json` file. This file tells Project K where to find additional sources. It should go in your repository's root and have the following contents.
