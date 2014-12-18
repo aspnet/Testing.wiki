@@ -5,16 +5,16 @@ Create a new test project under `test/`. The `project.json` should look similar 
 
 ``` JSON
 {
-  "dependencies": {
-    "Xunit.KRunner": "0.1-alpha-*"
-  },
-  "configurations": {
-    "net45": {},
-    "k10": {}
-  },
-  "commands": {
-    "test": "Xunit.KRunner"
-  }
+    "dependencies": {
+        "xunit.runner.kre": "1.0.0-*"
+    },
+    "frameworks": {
+        "aspnet50": { },
+        "aspnetcore50": { }
+    },
+    "commands": {
+        "test": "xunit.runner.kre"
+    }
 }
 ```
 
@@ -36,10 +36,7 @@ With these files in place, we are now be able to run tests. There are several wa
 When you run `build.cmd`, all the test in your repository are run.
 
 #### From Visual Studio
-If you have installed the latest version of the [xUnit.net runner for Visual Studio 2012 and 2013](http://visualstudiogallery.msdn.microsoft.com/463c5987-f82b-46c8-a97e-b1cde42b9099), you can run net45 tests using the built-in testing tools.
-
-#### Using TestDriven.Net
-As an alternative to using the built-in tools, you can also use [TestDriven.Net](http://www.testdriven.net/) to run net45 tests.
+You can run tests using the built-in testing tools.
 
 #### Ad-hoc
 To run individual test projects, run `k test` in the project's directory. For example:
@@ -48,5 +45,3 @@ To run individual test projects, run `k test` in the project's directory. For ex
 CD test/MyProject.Tests
 k test
 ```
-
-By default, this will run the `net45` and `k10` configurations if present.
