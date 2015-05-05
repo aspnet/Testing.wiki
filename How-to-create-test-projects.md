@@ -58,6 +58,7 @@ There are three things to note:
 1. We reference the actual project we want to test: `MyProject`. Make sure the version matches.
 2. We reference the `xunit.runner.dnx` runner.
 3. We define the `test` command. This is the command that build runs during the test target.
+4. [xUnit repository](https://github.com/xunit/dnx.xunit) contains the latest versions of the xUnit runner and libraries.
 
 ### The `global.json` file
 Since the projects we're testing are under `src/` and not `test/`, we need to add a `global.json` file. This file tells Project K where to find additional sources. It should go in your repository's root and have the following contents.
