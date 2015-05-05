@@ -40,14 +40,15 @@ The `project.json` inside `test/` should look somewhat similar to the following.
 {
     "dependencies": {
         "MyProject": "1.0.0-*",
-        "xunit.runner.kre": "1.0.0-*"
+        "xunit": "2.1.0-*",
+        "xunit.runner.dnx": "2.1.0-*"
     },
     "frameworks": {
         "aspnet50": { },
         "aspnetcore50": { }
     },
     "commands": {
-        "test": "xunit.runner.kre"
+        "test": "xunit.runner.dnx"
     }
 }
 ```
@@ -55,7 +56,7 @@ The `project.json` inside `test/` should look somewhat similar to the following.
 There are three things to note:
 
 1. We reference the actual project we want to test: `MyProject`. Make sure the version matches.
-2. We reference the `xunit.runner.kre` runner.
+2. We reference the `xunit.runner.dnx` runner.
 3. We define the `test` command. This is the command that build runs during the test target.
 
 ### The `global.json` file
@@ -63,13 +64,13 @@ Since the projects we're testing are under `src/` and not `test/`, we need to ad
 
 ``` JSON
 {
-    "sources": ["src"]
+    "sources": ["src", "test"]
 }
 ```
 
 ### Dependencies install
 
-You should `cd` to the parent directory of `src/` and `test/` and run `kpm restore`. This will restore all dependencies, including the `xunit` testing framework.
+You should `cd` to the parent directory of `src/` and `test/` and run `dnu restore`. This will restore all dependencies, including the `xunit` testing framework.
 
 # Running tests
 
@@ -77,7 +78,7 @@ You should `cd` to the parent directory of `src/` and `test/` and run `kpm resto
 
 ``` Batchfile
 cd test/MyProject.Tests
-k test
+dnx . test
 ```
 
 ### From Visual Studio
