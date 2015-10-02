@@ -79,7 +79,7 @@ You should `cd` to the parent directory of `src/` and `test/` and run `dnu resto
 
 ``` Batchfile
 cd test/MyProject.Tests
-dnx . test
+dnx test
 ```
 
 ### From Visual Studio
